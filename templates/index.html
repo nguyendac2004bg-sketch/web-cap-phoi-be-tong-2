@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tính Khối Lượng & Cấp Phối Bê Tông / Vữa Xây Trát</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>Tính Khối Lượng & Cấp Phối Bê Tông / Vữa Xây Trát</h1>
+      <p>Hỗ trợ hình học cơ bản, mác bê tông/vữa, độ sụt, mác vật liệu và bảng kê dự toán</p>
+    </div>
+    <div class="tabs" role="tablist">
+      <button class="tab active" data-work="concrete" type="button">Bê tông</button>
+      <button class="tab" data-work="masonry" type="button">Xây tường</button>
+      <button class="tab" data-work="plaster" type="button">Trát</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="panel">
+      <h2>1. Hình học & Thông số cấu kiện</h2>
+      <div id="geometryCards" class="geo-grid"></div>
+
+      <div class="diagram-row">
+        <div id="diagramBox" class="diagram-box"></div>
+        <div id="formulaBox" class="formula-box"></div>
+      </div>
+
+      <div id="inputFields" class="form-grid"></div>
+
+      <h2>2. Mác, Độ sụt & Mác vật liệu</h2>
+      <div class="form-grid">
+        <label>
+          <span id="gradeLabel">Mác bê tông</span>
+          <select id="gradeSelect"></select>
+        </label>
+        <label>
+          <span>Độ sụt (cm)</span>
+          <select id="slumpSelect">
+            <option value="3">2-4cm</option>
+            <option value="6" selected>6-8cm</option>
+            <option value="12">10-14cm</option>
+            <option value="16">14-18cm</option>
+          </select>
+        </label>
+        <label>
+          <span>Mác xi măng</span>
+          <select id="cementGrade">
+            <option value="PCB30">PCB30</option>
+            <option value="PCB40" selected>PCB40</option>
+          </select>
+        </label>
+        <label>
+          <span>Cỡ đá dăm</span>
+          <select id="stoneSize">
+            <option value="1x2" selected>1x2</option>
+            <option value="2x4">2x4</option>
+          </select>
+        </label>
+        <label>
+          <span>Loại cát</span>
+          <select id="sandType">
+            <option value="cát vàng" selected>Cát vàng</option>
+            <option value="cát vừa">Cát vừa</option>
+            <option value="cát mịn">Cát mịn</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="norm-header">
+        <h3>Định mức cho 1 m³ (hoặc 1 m² xây)</h3>
+        <label class="checkbox-inline">
+          <input type="checkbox" id="customNormToggle" />
+          <span>Tùy chỉnh định mức</span>
+        </label>
+      </div>
+      <div id="customNormFields" class="form-grid">
+        <label><span>Xi măng (kg/m³)</span><input type="number" id="normCement" step="0.1" /></label>
+        <label><span>Cát (m³/m³)</span><input type="number" id="normSand" step="0.001" /></label>
+        <label><span>Đá (m³/m³)</span><input type="number" id="normStone" step="0.001" /></label>
+        <label><span>Nước (lít/m³)</span><input type="number" id="normWater" step="1" /></label>
+      </div>
+
+      <div class="actions">
+        <input type="text" id="itemNameInput" placeholder="Tên cấu kiện (vd: Móng đơn M1, Dầm D1...)" />
+        <button id="addScheduleBtn" class="btn primary" type="button">Thêm vào bảng kê</button>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>3. Kết quả tính toán</h2>
+      <div id="resultCards" class="stats-grid"></div>
+
+      <h3>Tỷ trọng vật tư trong hỗn hợp</h3>
+      <div class="ratio-bar" id="ratioBar"></div>
+      <div class="ratio-legend" id="ratioLegend"></div>
+
+      <div class="schedule-header">
+        <h3>Bảng kê cấu kiện</h3>
+        <div class="schedule-actions">
+          <button id="exportCsvBtn" class="btn" type="button">Xuất CSV</button>
+          <button id="printBtn" class="btn" type="button">In báo cáo</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table id="scheduleTable">
+          <thead>
+            <tr>
+              <th>Cấu kiện</th>
+              <th>Mác / Độ sụt</th>
+              <th>Khối lượng</th>
+              <th>Xi măng (bao)</th>
+              <th>Cát (m³)</th>
+              <th>Đá (m³)</th>
+              <th>Xóa</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+          <tfoot>
+            <tr class="total-row">
+              <td colspan="2">Tổng cộng</td>
+              <td id="totVol">0.00 m³</td>
+              <td id="totBags">0.0</td>
+              <td id="totSand">0.00</td>
+              <td id="totStone">0.00</td>
+              <td></td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
